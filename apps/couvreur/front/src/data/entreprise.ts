@@ -3,6 +3,7 @@
  * Baptiste Sandoz n'est pas couvreur : le site le dit partout (bandeau, pied de page, mentions légales). Téléphone dans
  * une tranche réservée à la fiction par l'Arcep, e-mail en example.com (domaine réservé), adresse marquée « fictive ».
  * Aucun avis ni chiffre inventé. Les règles citées (garanties, TVA, urbanisme) sont celles du droit français.
+ * Textes courts : l'image et l'interaction portent le message, une idée par bloc.
  */
 import { photos, type Photo } from './photos';
 
@@ -34,8 +35,8 @@ export const menu = [
 export const hero = {
   surtitre: 'Couvreur à Abbeville et en baie de Somme',
   titre: 'Votre toit, comme au premier jour.',
-  introduction: 'Démoussage, réparation, rénovation complète ou couverture neuve : un artisan couvreur qui vient voir votre toit, vous explique ce qu’il a vu et vous remet un devis clair.',
-  points: ['Devis gratuit sous 48 h', 'Garantie décennale', 'Chantier propre, photos avant / après'],
+  introduction: 'Démoussage, réparation, rénovation ou couverture neuve. Devis gratuit sous 48 heures.',
+  points: ['Devis gratuit', 'Garantie décennale', 'Chantier propre'],
   boutonDevis: 'Demander un devis gratuit',
   rejouer: 'Revoir le nettoyage',
   etapes: [
@@ -49,61 +50,36 @@ export const hero = {
   images: { sale: photos.heroSale, propre: photos.heroPropre },
 };
 
+/** Bande sous le haut de page : quatre promesses, un mot-clé chacune. */
 export const engagements = [
-  { titre: 'Devis gratuit et détaillé', texte: 'Visite sur place, photos de votre toit, puis un devis poste par poste sous 48 heures.' },
-  { titre: 'Assurance décennale', texte: 'Attestation jointe à chaque devis, comme l’exige la loi.' },
-  { titre: 'Chantier sécurisé', texte: 'Échafaudage ou ligne de vie, bâchage si besoin, abords protégés.' },
-  { titre: 'Chantier rendu propre', texte: 'Gravats évacués, gouttières vidées, photos avant / après remises.' },
-];
+  { icone: 'devis', titre: 'Devis gratuit', texte: 'sous 48 h' },
+  { icone: 'bouclier', titre: 'Décennale', texte: 'attestation jointe' },
+  { icone: 'casque', titre: 'Chantier sécurisé', texte: 'échafaudage, bâche' },
+  { icone: 'balai', titre: 'Chantier propre', texte: 'photos avant / après' },
+] as const;
 
 export interface Service {
   titre: string;
   texte: string;
-  points: string[];
+  photo: Photo;
 }
 
 export const services = {
   surtitre: 'Ce que nous faisons',
-  titre: 'Nos services',
+  titre: 'Du démoussage au toit neuf',
   liste: [
-    {
-      titre: 'Démoussage et traitement',
-      texte: 'La mousse retient l’humidité, soulève les tuiles et bouche les gouttières.',
-      points: ['Brossage et nettoyage à pression adaptée au matériau', 'Traitement anti-mousse et anti-lichen', 'Hydrofuge en option', 'Nettoyage des gouttières'],
-    },
-    {
-      titre: 'Réparation et recherche de fuite',
-      texte: 'Une tache au plafond, une tuile cassée après un coup de vent : on trouve la cause.',
-      points: ['Remplacement de tuiles et d’ardoises', 'Faîtage, rives et solins refaits', 'Bâchage en urgence après tempête', 'Rapport photo pour votre assurance'],
-    },
-    {
-      titre: 'Rénovation de toiture',
-      texte: 'Quand la couverture arrive en fin de vie, on la refait sans toucher à ce qui est sain.',
-      points: ['Dépose et repose de la couverture', 'Liteaux et écran de sous-toiture neufs', 'Remplacement de pièces de charpente', 'Isolation par l’extérieur (sarking)'],
-    },
-    {
-      titre: 'Couverture neuve',
-      texte: 'Pour une construction ou une extension, de la charpente posée jusqu’au dernier faîtage.',
-      points: ['Tuiles mécaniques, tuiles plates, ardoises naturelles', 'Écran de sous-toiture et ventilation', 'Fenêtres de toit', 'Coordination avec le charpentier et le maçon'],
-    },
-    {
-      titre: 'Zinguerie',
-      texte: 'L’eau doit partir vite et loin des murs.',
-      points: ['Gouttières et descentes en zinc ou alu', 'Chéneaux et noues', 'Habillage de cheminée', 'Bandeaux et rives'],
-    },
-    {
-      titre: 'Entretien régulier',
-      texte: 'Un passage tous les deux ou trois ans évite la plupart des grosses réparations.',
-      points: ['Contrôle visuel complet, photos à l’appui', 'Tuiles recalées et remplacées', 'Gouttières débouchées', 'Conseils sur les travaux à prévoir'],
-    },
+    { titre: 'Démoussage', texte: 'Brossage, traitement anti-mousse, hydrofuge.', photo: photos.nettoyage },
+    { titre: 'Rénovation', texte: 'On refait ce qui est usé, on garde ce qui est sain.', photo: photos.renovation },
+    { titre: 'Couverture neuve', texte: 'Tuiles, ardoises, écran et fenêtres de toit.', photo: photos.chantierVelux },
+    { titre: 'Réparation et fuite', texte: 'Tuile cassée, infiltration, bâchage d’urgence.', photo: photos.poseTuiles },
+    { titre: 'Zinguerie', texte: 'Gouttières, chéneaux, descentes.', photo: photos.ardoiseApres },
+    { titre: 'Entretien', texte: 'Un contrôle tous les deux ou trois ans.', photo: photos.ancienneApres },
   ] satisfies Service[],
 };
 
 export interface Realisation {
   titre: string;
-  lieu: string;
-  description: string;
-  travaux: string[];
+  travaux: string;
   avant: Photo;
   apres: Photo;
 }
@@ -111,25 +87,11 @@ export interface Realisation {
 export const realisations = {
   surtitre: 'Réalisations',
   titre: 'Avant / après',
-  intro: 'Faites glisser le curseur pour comparer.',
-  avertissement: 'Exemples fictifs : les photos « avant » ont été retouchées pour la démonstration (mousse ajoutée sur des photos libres de droits).',
+  consigne: 'Faites glisser le curseur.',
+  avertissement: 'Exemples fictifs : les photos « avant » ont été retouchées pour la démonstration.',
   liste: [
-    {
-      titre: 'Maison ancienne en pierre',
-      lieu: 'Exemple fictif',
-      description: 'Tuiles anciennes envahies par la mousse sur les deux pans et l’appentis.',
-      travaux: ['Démoussage manuel et nettoyage', 'Traitement anti-mousse', 'Tuiles cassées remplacées par des tuiles de réemploi'],
-      avant: photos.ancienneAvant,
-      apres: photos.ancienneApres,
-    },
-    {
-      titre: 'Toit d’ardoises',
-      lieu: 'Exemple fictif',
-      description: 'Mousse installée dans les recouvrements des ardoises, côté nord.',
-      travaux: ['Brossage des ardoises une à une', 'Traitement anti-mousse et anti-lichen', 'Crochets d’ardoise remplacés'],
-      avant: photos.ardoiseAvant,
-      apres: photos.ardoiseApres,
-    },
+    { titre: 'Maison ancienne', travaux: 'Démoussage, traitement, tuiles remplacées', avant: photos.ancienneAvant, apres: photos.ancienneApres },
+    { titre: 'Toit d’ardoises', travaux: 'Brossage, traitement anti-mousse et anti-lichen', avant: photos.ardoiseAvant, apres: photos.ardoiseApres },
   ] satisfies Realisation[],
 };
 
@@ -138,82 +100,94 @@ export interface Etape {
   texte: string;
 }
 
+export interface Chantier {
+  id: string;
+  onglet: string;
+  phrase: string;
+  photo: Photo;
+  etapes: Etape[];
+}
+
 export const neufAncien = {
   surtitre: 'Votre maison',
-  titre: 'Maison neuve ou maison ancienne',
-  neuve: {
-    titre: 'Maison neuve',
-    intro: 'Une couverture neuve se joue dans les détails cachés : ventilation, écran, fixations. Nous suivons les règles de l’art (DTU) et le calendrier de votre chantier.',
-    photo: photos.chantierVelux,
-    etapes: [
-      { titre: 'Réception de la charpente', texte: 'Contrôle des pentes et de l’aplomb avant de couvrir.' },
-      { titre: 'Écran de sous-toiture', texte: 'Pare-pluie respirant, contre-liteaux pour ventiler.' },
-      { titre: 'Liteaux et couverture', texte: 'Tuiles ou ardoises fixées selon l’exposition au vent.' },
-      { titre: 'Zinguerie et finitions', texte: 'Faîtage, rives, gouttières, fenêtres de toit.' },
-    ] satisfies Etape[],
-  },
-  ancienne: {
-    titre: 'Maison ancienne',
-    intro: 'Sur un toit ancien, on garde ce qui est sain et on respecte les matériaux d’origine : tuiles de terre cuite, ardoises naturelles, charpente en chêne.',
-    photo: photos.renovation,
-    etapes: [
-      { titre: 'Diagnostic', texte: 'État des tuiles, des liteaux et de la charpente, photos à l’appui.' },
-      { titre: 'Réparer ou refaire', texte: 'Remaniage partiel quand c’est possible, réfection complète si besoin.' },
-      { titre: 'Isoler', texte: 'Profiter de la réfection pour isoler la toiture par l’extérieur.' },
-      { titre: 'Démarches', texte: 'Déclaration préalable en mairie si l’aspect du toit change.' },
-    ] satisfies Etape[],
-  },
+  titre: 'Neuf ou ancien, deux métiers',
+  chantiers: [
+    {
+      id: 'neuve',
+      onglet: 'Maison neuve',
+      phrase: 'Tout se joue dans ce qu’on ne voit plus : ventilation, écran, fixations.',
+      photo: photos.chantierVelux,
+      etapes: [
+        { titre: 'Charpente', texte: 'pentes et aplomb contrôlés' },
+        { titre: 'Écran', texte: 'pare-pluie respirant' },
+        { titre: 'Couverture', texte: 'fixée selon le vent' },
+        { titre: 'Finitions', texte: 'faîtage, rives, gouttières' },
+      ],
+    },
+    {
+      id: 'ancienne',
+      onglet: 'Maison ancienne',
+      phrase: 'On respecte les matériaux d’origine : terre cuite, ardoise, chêne.',
+      photo: photos.renovation,
+      etapes: [
+        { titre: 'Diagnostic', texte: 'photos à l’appui' },
+        { titre: 'Réparer', texte: 'ou refaire si besoin' },
+        { titre: 'Isoler', texte: 'par l’extérieur' },
+        { titre: 'Démarches', texte: 'déclaration en mairie' },
+      ],
+    },
+  ] satisfies Chantier[],
 };
 
 export const deroule = {
   surtitre: 'Comment ça se passe',
-  titre: 'Du premier appel à la fin du chantier',
+  titre: 'Cinq étapes, zéro surprise',
   etapes: [
-    { titre: 'Votre demande', texte: 'Par le formulaire ou par téléphone. Ajoutez des photos si vous en avez.' },
-    { titre: 'La visite', texte: 'Gratuite. On monte voir le toit et on vous montre les photos.' },
-    { titre: 'Le devis', texte: 'Sous 48 heures, détaillé poste par poste, sans frais cachés.' },
-    { titre: 'Le chantier', texte: 'Date fixée ensemble, voisins prévenus, abords protégés.' },
-    { titre: 'La réception', texte: 'Visite de fin de chantier avec vous, photos avant / après, facture.' },
+    { titre: 'Demande', texte: 'formulaire ou appel' },
+    { titre: 'Visite', texte: 'gratuite, sur le toit' },
+    { titre: 'Devis', texte: 'détaillé, sous 48 h' },
+    { titre: 'Chantier', texte: 'date fixée ensemble' },
+    { titre: 'Réception', texte: 'photos avant / après' },
   ] satisfies Etape[],
 };
 
+/** Garanties légales des travaux (code civil) : durées réelles, pas des chiffres inventés. */
 export const garanties = {
   surtitre: 'Vos garanties',
-  titre: 'Garanties, assurances et aides',
-  liste: [
-    { titre: 'Garantie décennale', texte: 'Dix ans après la réception, pour les dommages qui touchent la solidité de l’ouvrage ou le rendent inhabitable, comme une infiltration (articles 1792 et suivants du code civil).' },
-    { titre: 'Garantie biennale', texte: 'Deux ans pour le bon fonctionnement des équipements qui peuvent être démontés, comme une fenêtre de toit (article 1792-3 du code civil).' },
-    { titre: 'Parfait achèvement', texte: 'Pendant un an après la réception, les défauts signalés sont repris (article 1792-6 du code civil).' },
-    { titre: 'Assurance sur le devis', texte: 'Le nom de l’assureur et la zone couverte figurent sur chaque devis et chaque facture, comme l’impose la loi depuis 2014.' },
-    { titre: 'TVA réduite', texte: 'Logement de plus de deux ans : TVA à 10 % sur les travaux d’entretien et de rénovation, 5,5 % sur les travaux de rénovation énergétique comme l’isolation.' },
-    { titre: 'Aides à l’isolation', texte: 'Sous conditions et avec un artisan RGE, l’isolation de la toiture peut être aidée. Renseignez-vous sur france-renov.gouv.fr avant de signer.' },
+  titre: 'Protégé, longtemps',
+  durees: [
+    { valeur: 10, unite: 'ans', titre: 'Décennale', texte: 'solidité, étanchéité', loi: 'art. 1792 du code civil' },
+    { valeur: 2, unite: 'ans', titre: 'Biennale', texte: 'équipements, fenêtres de toit', loi: 'art. 1792-3' },
+    { valeur: 1, unite: 'an', titre: 'Parfait achèvement', texte: 'tout défaut signalé est repris', loi: 'art. 1792-6' },
   ],
-  note: 'Entreprise fictive : assureur, numéro de SIRET et qualifications ne sont pas renseignés.',
+  plus: [
+    'TVA à 10 % en rénovation, 5,5 % pour l’isolation (logement de plus de 2 ans)',
+    'Aides à l’isolation possibles : france-renov.gouv.fr',
+  ],
+  note: 'Entreprise fictive : assureur, SIRET et qualifications non renseignés.',
 };
 
 export const zone = {
   surtitre: 'Où nous intervenons',
   titre: 'Abbeville, la baie de Somme et le Vimeu',
-  texte: 'Près de la mer, l’air humide et les embruns font pousser la mousse plus vite : un entretien régulier protège votre toit. Nous intervenons dans un rayon d’environ 40 km autour d’Abbeville.',
+  texte: 'Près de la mer, la mousse pousse plus vite. Rayon d’environ 40 km.',
   communes: ['Abbeville', 'Saint-Valery-sur-Somme', 'Le Crotoy', 'Rue', 'Cayeux-sur-Mer', 'Friville-Escarbotin', 'Pont-Remy', 'Ailly-le-Haut-Clocher', 'Gamaches', 'Fort-Mahon-Plage'],
 };
 
 export const avis = {
-  surtitre: 'Ils nous ont fait confiance',
   titre: 'Avis clients',
-  texte: '[à compléter] : les avis Google réels de l’entreprise s’afficheront ici. Aucun avis n’est inventé sur ce site de démonstration.',
+  texte: '[à compléter] : les avis Google réels s’afficheront ici. Aucun avis n’est inventé.',
 };
 
 export const faq = {
   surtitre: 'Questions fréquentes',
   titre: 'Vos questions',
   liste: [
-    { q: 'Le devis est-il vraiment gratuit ?', r: 'Oui. La visite et le devis sont gratuits et ne vous engagent à rien.' },
-    { q: 'Tous les combien faut-il démousser un toit ?', r: 'Cela dépend de l’exposition : en bord de mer ou sous des arbres, la mousse revient plus vite. Un contrôle tous les deux ou trois ans permet de traiter avant que la mousse ne s’installe.' },
-    { q: 'Le nettoyage abîme-t-il les tuiles ?', r: 'Pas si la pression est adaptée au matériau. Les tuiles anciennes et les ardoises sont brossées à la main, sans jet puissant.' },
-    { q: 'Faut-il une autorisation pour refaire mon toit ?', r: 'Si l’aspect change (matériau, couleur, fenêtre de toit ajoutée), une déclaration préalable est à déposer en mairie. Près d’un monument historique, l’avis de l’architecte des Bâtiments de France est demandé.' },
-    { q: 'Intervenez-vous en urgence ?', r: 'Oui, pour une fuite ou après une tempête : mise hors d’eau provisoire (bâche), puis devis pour la réparation définitive.' },
-    { q: 'Combien de temps dure une réfection complète ?', r: 'Selon la surface et la météo, de quelques jours à deux ou trois semaines. Le planning est fixé dans le devis.' },
+    { q: 'Le devis est-il vraiment gratuit ?', r: 'Oui. La visite et le devis sont gratuits et sans engagement.' },
+    { q: 'Tous les combien démousser ?', r: 'Selon l’exposition : en bord de mer ou sous des arbres, la mousse revient plus vite. Un contrôle tous les deux ou trois ans suffit souvent.' },
+    { q: 'Le nettoyage abîme-t-il les tuiles ?', r: 'Non, si la pression est adaptée. Tuiles anciennes et ardoises sont brossées à la main.' },
+    { q: 'Faut-il une autorisation ?', r: 'Si l’aspect du toit change (matériau, couleur, fenêtre de toit), une déclaration préalable en mairie.' },
+    { q: 'Intervenez-vous en urgence ?', r: 'Oui : bâchage provisoire après une tempête ou une fuite, puis devis de réparation.' },
   ],
 };
 

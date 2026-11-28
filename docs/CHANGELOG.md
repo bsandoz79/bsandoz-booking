@@ -1,6 +1,8 @@
 # Journal des modifications
 
 ## [Non publié]
+### Modifié (site fictif de couvreur)
+- Moins de texte, plus d'images et de mouvement, une mise en page différente par section : engagements en pictogrammes, services en mosaïque de photos, avant / après en grand avec un onglet par exemple, neuf ou ancien en onglets (photo et étapes en pastilles), déroulé en frise sur une photo (la ligne se trace à l'apparition), garanties en grands chiffres qui défilent (10, 2 et 1 an), apparitions au défilement (`Apparition`), formulaire de devis en trois étapes avec barre de progression, « Continuer » et « Retour ». Tout est coupé si l'on préfère moins d'animations ; 12 tests.
 ### Corrigé (site fictif de couvreur)
 - Haut de page : le toit « propre » de la fin de l'animation gardait des touffes de mousse et des lichens (photo d'origine d'un vieux toit). Nouvelle photo de toit réellement propre (« Tiled roof Germany », domaine public), version « avant » refaite à partir d'elle (mousse dans les joints, crasse, lichens discrets) ; crédits mis à jour.
 ### Ajouté (site fictif de couvreur)
