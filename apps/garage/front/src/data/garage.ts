@@ -54,6 +54,8 @@ export interface Prestation {
   /** Prix de départ en centimes (fictif). */
   prixCents: number;
   photo: Photo;
+  /** Proposée sur le site (réglable dans l'espace pro). */
+  active?: boolean;
 }
 
 export const categories: { id: CategorieId; libelle: string }[] = [
@@ -97,6 +99,8 @@ export const reservation = {
   confirmation: {
     titre: 'Votre rendez-vous est noté.',
     texte: 'Sur un vrai site, vous recevriez une confirmation par e-mail et un rappel la veille. Ici, c’est une démonstration : rien n’a été envoyé.',
+    voirPro: 'Côté garage, il apparaît déjà dans le planning :',
+    lienPro: 'ouvrir l’espace pro',
     nouveau: 'Prendre un autre rendez-vous',
   },
   noteRecap: 'Tarifs fictifs. Règlement à l’atelier, après les travaux.',

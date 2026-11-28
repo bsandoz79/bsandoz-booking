@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState, type FormEvent } from 'react';
 import { Calendar, Field, OptionCard, PriceSummary, SlotPicker, StepCard, formatEuros } from '@bsandoz/ui';
-import { categories, options, prestations, reservation } from '../data/garage';
+import { categories, options, reservation } from '../data/garage';
+import { useDemo } from '../etat/Demo';
 import { creneauxDuJour, dateLisible, dureeLisible, joursDisponibles, moisDe } from '../data/creneaux';
 import styles from './Reservation.module.css';
 
@@ -25,11 +26,9 @@ export function verifierContact(c: Contact): Erreurs {
  * récapitulatif et le total à côté. Les créneaux proposés tiennent compte de la durée totale des prestations.
  * Démonstration : rien n'est envoyé, une confirmation s'affiche à la place.
  */
-export function Reservation({ choix, setChoix, aujourdhui = new Date() }: {
-  choix: string[];
-  setChoix: (ids: string[]) => void;
-  aujourdhui?: Date;
-}) {
+export function Reservation({ choix, setChoix }: { choix: string[]; setChoix: (ids: string[]) => void }) {
+  const { etat, agir, aujourdhui, naviguer } = useDemo();
+  const prestations = etat.prestations.filter((p) => p.active !== false);
   const [etape, setEtape] = useState(0);
   const [faites, setFaites] = useState<number[]>([]);
   const [opts, setOpts] = useState<string[]>([]);
@@ -47,8 +46,8 @@ export function Reservation({ choix, setChoix, aujourdhui = new Date() }: {
   const duree = choisies.reduce((t, p) => t + p.dureeMin, 0);
   const lignes = [...choisies.map((p) => ({ label: p.nom, amountCents: p.prixCents })), ...optionsChoisies.map((o) => ({ label: o.nom, amountCents: o.prixCents }))];
   const total = lignes.reduce((t, l) => t + l.amountCents, 0);
-  const jours = useMemo(() => joursDisponibles(mois, aujourdhui, duree), [mois, aujourdhui, duree]);
-  const creneaux = useMemo(() => (jour ? creneauxDuJour(jour, duree) : []), [jour, duree]);
+  const jours = useMemo(() => joursDisponibles(mois, aujourdhui, duree, etat.rendezVous, etat.fermetures), [mois, aujourdhui, duree, etat.rendezVous, etat.fermetures]);
+  const creneaux = useMemo(() => (jour ? creneauxDuJour(jour, duree, etat.rendezVous, etat.fermetures) : []), [jour, duree, etat.rendezVous, etat.fermetures]);
 
   const basculer = (liste: string[], id: string) => (liste.includes(id) ? liste.filter((x) => x !== id) : [...liste, id]);
   const valider = (i: number) => { setErreurs({}); setFaites((f) => [...new Set([...f, i])]); setEtape(i + 1); };
@@ -70,6 +69,15 @@ export function Reservation({ choix, setChoix, aujourdhui = new Date() }: {
     e.preventDefault();
     const err = verifierContact(contact);
     if (Object.keys(err).length) return setErreurs(err);
+    agir({
+      type: 'ajouterRdv',
+      rdv: {
+        id: `site-${Date.now()}`, start: creneau!, dureeMin: duree, prestations: choisies.map((p) => p.id), options: opts,
+        client: { nom: contact.nom.trim(), telephone: contact.telephone.trim(), email: contact.email.trim() },
+        vehicule: { marque: vehicule.marque.trim(), modele: vehicule.modele.trim(), immatriculation: vehicule.immatriculation.trim().toUpperCase() },
+        statut: 'prevu', note: '', source: 'site',
+      },
+    });
     setConfirme(true);
     requestAnimationFrame(() => confirmation.current?.focus());
   };
@@ -87,6 +95,7 @@ export function Reservation({ choix, setChoix, aujourdhui = new Date() }: {
         <p className={styles.quand}>{dateLisible(creneau)}</p>
         <p>{choisies.map((p) => p.nom).join(' · ')} — {vehicule.marque} {vehicule.modele}</p>
         <p className={styles.discret}>{reservation.confirmation.texte}</p>
+        <p className={styles.discret}>{reservation.confirmation.voirPro} <a href="/pro" className={styles.lienOr} onClick={(e) => { e.preventDefault(); naviguer('/pro'); }}>{reservation.confirmation.lienPro}</a></p>
         <button type="button" className={styles.boutonClair} onClick={recommencer}>{reservation.confirmation.nouveau}</button>
       </div>
     );

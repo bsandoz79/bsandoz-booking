@@ -2,6 +2,20 @@
 
 ## [Non publié]
 ### Ajouté (site fictif de garage)
+- **Espace pro** de démonstration (`/pro`), qui fonctionne en mémoire : rien n'est enregistré, un rechargement de la page remet tout à zéro, et le site le signale. Il contient :
+  - un tableau de bord ;
+  - un planning jour / semaine / mois ;
+  - la fiche d'un rendez-vous, pour changer son statut ou ajouter une note ;
+  - la liste triable des rendez-vous ;
+  - le chiffrage des devis ;
+  - les tarifs, les durées et la visibilité de chaque prestation ;
+  - les jours de fermeture.
+- **Site et espace pro partagent le même état**, sans rechargement d'une page à l'autre :
+  - un rendez-vous pris sur le site apparaît dans le planning ;
+  - un tarif changé dans l'espace pro change sur le site ;
+  - un jour fermé ne propose plus de créneau.
+- Les créneaux tiennent compte des rendez-vous réels : deux ponts, donc au plus deux voitures en même temps. 20 tests.
+### Ajouté (site fictif de garage)
 - `apps/garage/front` : garage automobile haut de gamme fictif, « Maison Sandoz » (Amiens).
   - **Accueil** : une photo plein écran, le texte au premier plan.
   - **Prestations** : présentées comme une carte de restaurant (entretien, diagnostic, contrôle technique), avec une photo qui change selon la prestation survolée.

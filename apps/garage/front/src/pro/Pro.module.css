@@ -1,0 +1,153 @@
+/* Espace pro : même identité que le site (noir, ivoire, or), plus dense et plus lisible pour le travail. */
+.pro { min-height: 100vh; background: var(--g-ivoire); }
+.bandeau { margin: 0; padding: 0.55rem 1.25rem; background: var(--g-or); color: var(--g-noir); font-size: 0.82rem; font-weight: 600; text-align: center; }
+
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--g-noir);
+  color: #fff;
+}
+.marque { display: flex; align-items: center; gap: 0.6rem; font-family: var(--g-serif); font-size: 1.2rem; }
+.marque svg { width: 2rem; height: 2rem; color: var(--g-or); }
+.marque small { display: block; font-family: var(--g-sans); font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--g-or); }
+.onglets { display: flex; gap: 0.25rem; overflow-x: auto; scrollbar-width: none; order: 3; width: 100%; }
+@media (min-width: 70rem) { .onglets { order: 0; width: auto; margin: 0 auto; } }
+.onglets button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 42px;
+  padding: 0 0.9rem;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: #cfcac0;
+  font: inherit;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.onglets button:hover { color: #fff; }
+.onglets button[aria-current='page'] { background: rgb(201 169 106 / 0.18); color: #fff; box-shadow: inset 0 -2px 0 var(--g-or); }
+.compteur { display: inline-grid; place-items: center; min-width: 1.3rem; height: 1.3rem; padding: 0 0.3rem; border-radius: 999px; background: var(--g-or); color: var(--g-noir); font-size: 0.72rem; font-weight: 800; }
+.outils { display: flex; gap: 1rem; margin-left: auto; font-size: 0.85rem; }
+.outils a, .outils button { color: #cfcac0; background: none; border: 0; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 0.4rem 0; }
+.onglets button:focus-visible, .outils a:focus-visible, .outils button:focus-visible { outline: 2px solid var(--g-or); outline-offset: 2px; }
+
+.contenu { max-width: 80rem; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+.titre { margin: 0 0 1.25rem; font-family: var(--g-serif); font-size: clamp(1.8rem, 1.4rem + 1.5vw, 2.4rem); font-weight: 400; }
+.ecran { display: grid; gap: 1.25rem; animation: entree 0.4s ease; }
+@keyframes entree { from { opacity: 0; transform: translateY(0.5rem); } }
+.carte { padding: 1.25rem 1.4rem; background: #fff; border: 1px solid var(--g-trait); }
+.carte h2 { margin: 0 0 0.75rem; font-family: var(--g-serif); font-size: 1.35rem; font-weight: 500; }
+.carte h3 { margin: 0.4rem 0; font-family: var(--g-serif); font-size: 1.25rem; font-weight: 500; }
+.discret { color: var(--g-gris); font-size: 0.9rem; }
+.info { margin: 0 0 1rem; padding-left: 0.8rem; border-left: 2px solid var(--g-or); color: var(--g-gris); font-size: 0.9rem; }
+.alerte { color: var(--bs-color-danger); font-weight: 600; }
+
+/* Chiffres du tableau de bord */
+.chiffres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 56rem) { .chiffres { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.chiffres li { padding: 1.25rem; background: var(--g-noir); color: #cfcac0; font-size: 0.85rem; }
+.chiffre { display: block; margin-bottom: 0.2rem; font-family: var(--g-serif); font-size: clamp(1.9rem, 1.4rem + 1.5vw, 2.6rem); color: var(--g-or); line-height: 1.1; }
+
+/* Listes de rendez-vous */
+.lignes { display: grid; margin: 0; padding: 0; list-style: none; }
+.lignes > li { border-top: 1px solid var(--g-trait); }
+.lignes > li:first-child { border-top: 0; }
+.ligneJour { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding-right: 0.25rem; }
+.ligne {
+  display: grid;
+  flex: 1 1 22rem;
+  gap: 0.1rem 1rem;
+  padding: 0.85rem 0.25rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+@media (min-width: 48rem) { .ligne { grid-template-columns: 9rem minmax(0, 1fr); } .ligne > :last-child { grid-column: 2; } }
+.ligne:hover strong { text-decoration: underline; }
+.ligne:focus-visible { outline: 2px solid var(--g-or); outline-offset: 2px; }
+.heure { font-family: var(--g-serif); font-size: 1.1rem; color: var(--g-or-fonce); }
+.pastille { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+.statut_prevu { background: #efe7d6; color: #5c4615; }
+.statut_arrive { background: #dbe7f0; color: #1f3d55; }
+.statut_termine { background: #e2ecdf; color: #2f4a2b; }
+.statut_annule { background: #f3dddb; color: #7a2820; }
+.devis_nouveau { background: #efe7d6; color: #5c4615; }
+.devis_chiffre { background: #e2ecdf; color: #2f4a2b; }
+.devis_refuse { background: #eceae6; color: #5d5a55; }
+
+/* Boutons */
+.bouton, .boutonPrincipal, .boutonDanger, .boutonPetit {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 2px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.boutonPrincipal { border: 0; background: var(--g-encre); color: #fff; }
+.boutonPrincipal:hover { background: var(--g-or-fonce); }
+.bouton { border: 1px solid var(--g-encre); background: #fff; color: var(--g-encre); }
+.boutonDanger { border: 1px solid #a33a2e; background: #fff; color: #a33a2e; }
+.boutonPetit { min-height: 36px; padding: 0 0.8rem; border: 1px solid var(--g-encre); background: #fff; color: var(--g-encre); font-size: 0.8rem; }
+.boutonPetit:hover { background: var(--g-encre); color: #fff; }
+.bouton:focus-visible, .boutonPrincipal:focus-visible, .boutonDanger:focus-visible, .boutonPetit:focus-visible { outline: 2px solid var(--g-or); outline-offset: 2px; }
+.actionsFiche { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.75rem; }
+
+/* Fiche d'un rendez-vous */
+.fiche { display: grid; gap: 0.6rem; margin: 0 0 1rem; }
+.fiche > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.75rem; }
+.fiche dt { color: var(--g-gris); font-size: 0.85rem; }
+.fiche dd { margin: 0; }
+.fiche ul { margin: 0; padding: 0; list-style: none; }
+.fiche li { display: flex; justify-content: space-between; gap: 1rem; }
+.champNote { display: grid; gap: 0.3rem; font-weight: 600; font-size: 0.9rem; }
+.champNote textarea { padding: 0.6rem; border: 1px solid var(--g-trait); font: inherit; font-weight: 400; }
+
+/* Planning */
+.legende { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 0; padding: 0; list-style: none; font-size: 0.85rem; color: var(--g-gris); }
+.legende li { display: flex; align-items: center; gap: 0.4rem; }
+.legende span { width: 0.8rem; height: 0.8rem; border-radius: 2px; }
+
+/* Devis */
+.devis { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 60rem) { .devis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.enteteDevis { margin: 0; display: flex; gap: 0.6rem; align-items: center; color: var(--g-gris); font-size: 0.85rem; }
+.reponse { padding: 0.6rem 0.8rem; background: var(--g-ivoire); }
+
+/* Prestations */
+.prestations { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.prestations > li { display: grid; gap: 0.75rem 1.25rem; align-items: center; }
+@media (min-width: 56rem) { .prestations > li { grid-template-columns: minmax(0, 1fr) 9rem 9rem 10rem; } }
+.prestationNom h3 { margin: 0; }
+.prestationNom p { margin: 0; }
+.champCourt { display: grid; gap: 0.25rem; font-size: 0.8rem; color: var(--g-gris); }
+.champCourt input, .champCourt select { min-height: 42px; padding: 0 0.6rem; border: 1px solid var(--g-trait); background: #fff; font: inherit; font-size: 0.95rem; color: var(--g-encre); }
+
+/* Fermetures */
+.fermetures { align-items: start; }
+@media (min-width: 56rem) { .fermetures { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+/* Connexion */
+.connexion { display: grid; place-items: center; min-height: 100vh; padding: 2rem 1.25rem; background: var(--g-noir); }
+.carteConnexion { display: grid; gap: 0.4rem; width: min(100%, 26rem); padding: 2.25rem; background: var(--g-ivoire); text-align: left; }
+.carteConnexion > svg { width: 3rem; height: 3rem; color: var(--g-or-fonce); margin-bottom: 0.5rem; }
+.carteConnexion h1 { margin: 0; font-family: var(--g-serif); font-size: 2.2rem; font-weight: 400; }
+.carteConnexion .boutonPrincipal { margin-top: 0.75rem; min-height: 50px; }
+.carteConnexion .info { margin-top: 1rem; }
+.lienRetour { color: var(--g-or-fonce); font-size: 0.9rem; }
+
+@media (prefers-reduced-motion: reduce) { .ecran { animation: none; } }

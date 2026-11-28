@@ -123,3 +123,4 @@
 @media (prefers-reduced-motion: reduce) {
   .confirmation { animation: none; }
 }
+.lienOr { color: var(--g-or); font-weight: 600; }

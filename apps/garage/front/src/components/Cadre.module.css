@@ -33,6 +33,7 @@
   .menu a:hover::after { transform: scaleX(1); }
   .menu a.menuRdv { padding: 0.75rem 1.3rem; border: 1px solid var(--g-or); }
   .menu a.menuRdv::after { display: none; }
+  .menu a.menuPro { color: #b9b4aa; }
   .menu a.menuRdv:hover { background: var(--g-or); color: var(--g-noir); }
 }
 .menu a:focus-visible, .marque:focus-visible, .boutonMenu:focus-visible { outline: 2px solid var(--g-or); outline-offset: 3px; }
