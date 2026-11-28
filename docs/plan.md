@@ -98,3 +98,7 @@ Site vitrine d'un cabinet d'avocat fictif au nom de Baptiste Sandoz (qui n'est p
 ## Démonstration : site fictif de couvreur
 Site vitrine d'une entreprise de couverture fictive (Baptiste Sandoz n'est pas couvreur, dit partout sur le site), pour montrer un site d'artisan. Jamais indexé.
 - [x] `feature/couvreur-demo` : `apps/couvreur/front` : haut de page animé (mousse, traitement, rinçage, toit propre), services, avant / après (bloc `Comparateur` dans `@bsandoz/ui`), maison neuve / ancienne, garanties, FAQ, formulaire de devis fictif ; CI et envoi automatique (secret `FTP_SERVER_DIR_COUVREUR_FRONT`)
+
+## Démonstration : site fictif de garage
+Garage automobile haut de gamme fictif (Baptiste Sandoz n'est pas garagiste, dit partout sur le site), avec prise de rendez-vous en ligne et devis. Jamais indexé.
+- [x] `feature/garage-demo` : `apps/garage/front` : arrivée sur une photo plein écran, carte des prestations, rendez-vous en quatre étapes (blocs du kit, créneaux selon la durée), devis, atelier, infos ; CI et envoi automatique (secret `FTP_SERVER_DIR_GARAGE_FRONT`)

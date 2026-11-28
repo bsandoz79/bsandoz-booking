@@ -1,0 +1,37 @@
+/*
+ * Thème du garage (fictif) : noir profond, ivoire, or champagne. Titres en Bodoni Moda, texte en Manrope.
+ * « :root:root » : passe devant le thème par défaut du kit, quel que soit l'ordre des fichiers dans le CSS final.
+ */
+:root:root {
+  --g-noir: #0e0e0f;
+  --g-encre: #17171a;
+  --g-gris: #5d5a55;
+  --g-ivoire: #f6f3ee;
+  --g-trait: #e2ddd3;
+  --g-or: #c9a96a; /* sur fond noir */
+  --g-or-fonce: #8a6a2c; /* texte doré sur fond clair : contraste AA */
+  --g-serif: 'Bodoni Moda Variable', 'Didot', Georgia, serif;
+  --g-sans: 'Manrope Variable', system-ui, sans-serif;
+  --g-largeur: 76rem;
+
+  --bs-font: var(--g-sans);
+  --bs-color-primary: var(--g-encre);
+  --bs-color-primary-dark: #000;
+  --bs-color-primary-soft: #efe7d6;
+  --bs-color-text: var(--g-encre);
+  --bs-color-text-muted: var(--g-gris);
+  --bs-color-border: var(--g-trait);
+  --bs-radius-sm: 2px;
+  --bs-radius-md: 4px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body { margin: 0; font-family: var(--g-sans); font-size: 1.0625rem; line-height: 1.65; color: var(--g-encre); background: #fff; }
+img { max-width: 100%; }
+a { color: inherit; }
+.visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

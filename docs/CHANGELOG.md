@@ -1,6 +1,15 @@
 # Journal des modifications
 
 ## [Non publié]
+### Ajouté (site fictif de garage)
+- `apps/garage/front` : garage automobile haut de gamme fictif, « Maison Sandoz » (Amiens).
+  - **Accueil** : une photo plein écran, le texte au premier plan.
+  - **Prestations** : présentées comme une carte de restaurant (entretien, diagnostic, contrôle technique), avec une photo qui change selon la prestation survolée.
+  - **Prise de rendez-vous** en quatre étapes : prestations, véhicule, date et heure, coordonnées. Les blocs `StepCard`, `OptionCard`, `Calendar`, `SlotPicker` et `PriceSummary` viennent du kit. Seuls les créneaux assez longs pour la durée totale sont proposés ; véhicule de courtoisie et voiturier en option.
+  - **Devis**, atelier, questions fréquentes, horaires.
+  - **Contrôle technique** : le site indique qu'il est réalisé par un centre agréé.
+  - **Données fictives** : tarifs, durées et coordonnées sont fictifs et signalés comme tels.
+- 13 tests. CI (job `garage-front`) et envoi automatique dès que le secret `FTP_SERVER_DIR_GARAGE_FRONT` existe.
 ### Modifié (site fictif de couvreur)
 - Moins de texte, plus d'images et de mouvement, une mise en page différente par section : engagements en pictogrammes, services en mosaïque de photos, avant / après en grand avec un onglet par exemple, neuf ou ancien en onglets (photo et étapes en pastilles), déroulé en frise sur une photo (la ligne se trace à l'apparition), garanties en grands chiffres qui défilent (10, 2 et 1 an), apparitions au défilement (`Apparition`), formulaire de devis en trois étapes avec barre de progression, « Continuer » et « Retour ». Tout est coupé si l'on préfère moins d'animations ; 12 tests.
 ### Corrigé (site fictif de couvreur)

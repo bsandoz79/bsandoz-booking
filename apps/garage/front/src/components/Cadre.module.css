@@ -1,0 +1,57 @@
+.evitement { position: absolute; left: 1rem; top: -4rem; z-index: 100; padding: 0.75rem 1rem; background: var(--g-or); color: var(--g-noir); }
+.evitement:focus { top: 1rem; }
+.bandeau { margin: 0; padding: 0.5rem 1.25rem; background: var(--g-noir); color: #b9b4aa; font-size: 0.78rem; text-align: center; border-bottom: 1px solid rgb(201 169 106 / 0.25); }
+.bandeau a { color: var(--g-or); }
+
+/* En-tête : transparent sur la photo d'accueil, opaque dès qu'on fait défiler. */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  color: #fff;
+  background: rgb(14 14 15 / 0.94);
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+.surPhoto { margin-bottom: -5.25rem; background: transparent; }
+.surPhoto.opaque, .opaque { background: rgb(14 14 15 / 0.94); box-shadow: 0 1px 0 rgb(201 169 106 / 0.25); backdrop-filter: blur(8px); }
+.enteteInterieur { display: flex; align-items: center; gap: 1.5rem; max-width: var(--g-largeur); height: 5.25rem; margin: 0 auto; padding: 0 1.25rem; }
+.marque { display: flex; align-items: center; gap: 0.8rem; margin-right: auto; color: inherit; text-decoration: none; }
+.monogramme { width: 2.4rem; height: 2.4rem; color: var(--g-or); flex: none; }
+.marqueNom { display: block; font-family: var(--g-serif); font-size: 1.35rem; letter-spacing: 0.02em; }
+.marqueMetier { display: block; font-size: 0.66rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--g-or); }
+.boutonMenu { min-height: 44px; padding: 0 1.1rem; border: 1px solid rgb(255 255 255 / 0.5); border-radius: 2px; background: transparent; color: inherit; font: inherit; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+.menu { display: none; }
+.menuOuvert { display: block; position: absolute; inset: 100% 0 auto 0; background: rgb(14 14 15 / 0.98); }
+.menu ul { margin: 0; padding: 0.5rem 1.25rem 1.25rem; list-style: none; }
+.menu a { display: block; padding: 0.8rem 0; color: #fff; text-decoration: none; font-size: 0.88rem; letter-spacing: 0.14em; text-transform: uppercase; }
+@media (min-width: 60rem) {
+  .boutonMenu { display: none; }
+  .menu { display: block; }
+  .menu ul { display: flex; gap: 2rem; padding: 0; align-items: center; }
+  .menu a { position: relative; padding: 0.4rem 0; font-size: 0.78rem; }
+  .menu a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--g-or); transform: scaleX(0); transition: transform 0.35s ease; }
+  .menu a:hover::after { transform: scaleX(1); }
+  .menu a.menuRdv { padding: 0.75rem 1.3rem; border: 1px solid var(--g-or); }
+  .menu a.menuRdv::after { display: none; }
+  .menu a.menuRdv:hover { background: var(--g-or); color: var(--g-noir); }
+}
+.menu a:focus-visible, .marque:focus-visible, .boutonMenu:focus-visible { outline: 2px solid var(--g-or); outline-offset: 3px; }
+
+.pied { padding: 4rem 1.25rem 6.5rem; background: var(--g-noir); color: #cfcac0; border-top: 1px solid rgb(201 169 106 / 0.25); }
+@media (min-width: 56rem) { .pied { padding-bottom: 2.5rem; } }
+.piedInterieur { display: grid; gap: 2rem; max-width: var(--g-largeur); margin: 0 auto; }
+@media (min-width: 56rem) { .piedInterieur { grid-template-columns: 1.2fr 1fr 1.2fr; } }
+.piedMarque { display: flex; gap: 0.9rem; align-items: center; }
+.piedMarque p { margin: 0; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--g-or); }
+.piedNom { font-family: var(--g-serif); font-size: 1.4rem; letter-spacing: 0.02em; text-transform: none; color: #fff; }
+.horaires { margin: 0; display: grid; gap: 0.6rem; }
+.horaires dt { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--g-or); }
+.horaires dd { margin: 0; color: #fff; }
+.coordonnees { margin: 0; line-height: 1.8; }
+.pied a { color: #fff; }
+.piedBas { max-width: var(--g-largeur); margin: 2.5rem auto 0; padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / 0.1); font-size: 0.8rem; color: #8f8a80; }
+
+.barreMobile { position: fixed; inset: auto 0 0 0; z-index: 60; display: grid; grid-template-columns: 1fr 1.4fr; gap: 0.5rem; padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom)); background: var(--g-noir); border-top: 1px solid rgb(201 169 106 / 0.35); }
+.barreMobile a { display: grid; place-items: center; min-height: 48px; border: 1px solid rgb(255 255 255 / 0.5); color: #fff; text-decoration: none; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.barreMobile a.barreRdv { background: var(--g-or); border-color: var(--g-or); color: var(--g-noir); font-weight: 700; }
+@media (min-width: 56rem) { .barreMobile { display: none; } }
