@@ -16,7 +16,7 @@ const BY_SA_4 = { licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.
 const BY_SA_3 = { licence: 'CC BY-SA 3.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' };
 
 export const credits: Credit[] = [
-  { usage: 'Haut de page (toit propre, et version « avant » retouchée)', titre: 'Church at Mashbury, Essex, England, porch tiled roof', auteur: 'Acabashi', ...BY_SA_4, source: 'https://commons.wikimedia.org/wiki/File:Church_at_Mashbury,_Essex,_England,_porch_tiled_roof.JPG' },
+  { usage: 'Haut de page (toit propre, et version « avant » retouchée)', titre: 'Tiled roof Germany', auteur: 'Zufrieden', licence: 'Domaine public', source: 'https://commons.wikimedia.org/wiki/File:Tiled_roof_Germany.JPG' },
   { usage: 'Texture de mousse des images « avant »', titre: 'A mossy tiled roof at Nuthurst, West Sussex, England', auteur: 'Acabashi', ...BY_SA_4, source: 'https://commons.wikimedia.org/wiki/File:A_mossy_tiled_roof_at_Nuthurst,_West_Sussex,_England.jpg' },
   { usage: 'Avant / après : maison ancienne (après d’origine, avant retouché)', titre: 'Sainte-Innocence bourg maison', auteur: 'Père Igor', ...BY_SA_4, source: 'https://commons.wikimedia.org/wiki/File:Sainte-Innocence_bourg_maison.jpg' },
   { usage: 'Avant / après : toit d’ardoises (après d’origine, avant retouché)', titre: 'Flint and slate house in Barham', auteur: 'David Anstiss (geograph.org.uk)', licence: 'CC BY-SA 2.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/2.0/', source: 'https://commons.wikimedia.org/wiki/File:Flint_and_slate_house_in_Barham_-_geograph.org.uk_-_1778122.jpg' },
