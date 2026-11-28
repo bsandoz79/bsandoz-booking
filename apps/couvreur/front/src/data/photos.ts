@@ -38,8 +38,8 @@ const photo = (petite: string, grande: string, lp: number, lg: number, alt: stri
 });
 
 export const photos = {
-  heroSale: photo(heroSale1000, heroSale2000, 1000, 2000, 'Toit de tuiles plates couvert de mousse, de lichens et de traces noires.'),
-  heroPropre: photo(heroPropre1000, heroPropre2000, 1000, 2000, 'Le même toit de tuiles plates en terre cuite, propre.'),
+  heroSale: photo(heroSale1000, heroSale2000, 1000, 2000, 'Toit de tuiles en terre cuite couvert de mousse et de crasse.'),
+  heroPropre: photo(heroPropre1000, heroPropre2000, 1000, 2000, 'Le même toit de tuiles en terre cuite, propre.'),
   ancienneAvant: photo(ancienneAvant800, ancienneAvant1600, 800, 1600, 'Maison ancienne en pierre : toits de tuiles envahis par la mousse.'),
   ancienneApres: photo(ancienneApres800, ancienneApres1600, 800, 1600, 'La même maison ancienne, toits de tuiles propres.'),
   ardoiseAvant: photo(ardoiseAvant800, ardoiseAvant1600, 800, 1600, 'Maison en silex et brique : toit d’ardoises couvert de mousse.'),

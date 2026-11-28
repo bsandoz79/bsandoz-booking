@@ -1,6 +1,8 @@
 # Journal des modifications
 
 ## [Non publié]
+### Corrigé (site fictif de couvreur)
+- Haut de page : le toit « propre » de la fin de l'animation gardait des touffes de mousse et des lichens (photo d'origine d'un vieux toit). Nouvelle photo de toit réellement propre (« Tiled roof Germany », domaine public), version « avant » refaite à partir d'elle (mousse dans les joints, crasse, lichens discrets) ; crédits mis à jour.
 ### Ajouté (site fictif de couvreur)
 - `apps/couvreur/front` : site d'une entreprise de couverture fictive, « Sandoz Couverture » (Abbeville, baie de Somme). Haut de page animé comme Perfect Clean : toit couvert de mousse, mousse de traitement, rinçage au jet d'eau, toit propre, puis le titre (« Revoir le nettoyage », état final direct si « moins d'animations »).
 - Engagements, six services, avant / après à curseur (maison ancienne en tuiles, toit d'ardoises), maison neuve / maison ancienne, déroulé d'un chantier, garanties (décennale, biennale, parfait achèvement), TVA réduite et aides, zone d'intervention, avis `[à compléter]`, questions fréquentes, barre « Appeler / Devis gratuit » sur téléphone.
