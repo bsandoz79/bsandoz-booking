@@ -15,12 +15,25 @@ Site d'un garage automobile haut de gamme **fictif**, « Maison Sandoz » (Amien
 - **L'atelier** (garantie constructeur préservée hors réseau, règlement européen n° 461/2010), **devis** (véhicule, besoin, photos, coordonnées), questions fréquentes, horaires.
 - Tarifs, durées, adresse, téléphone et e-mail **fictifs**, signalés comme tels. Jamais indexé : balise `robots`, en-tête `X-Robots-Tag`, `robots.txt`. Aucun cookie.
 
+## Espace pro (démonstration en mémoire)
+
+`/pro` (lien « Espace pro » dans le menu et le pied de page) : connexion sans vrai mot de passe (identifiants déjà remplis), puis :
+- **tableau de bord** : rendez-vous du jour, de la semaine, montant prévu, devis à chiffrer ; les rendez-vous pris sur le site pendant la visite sont mis en avant ;
+- **planning** jour / semaine / mois (bloc `PlanningView`), couleur selon le type de prestation, jours fermés hachurés ;
+- **fiche d'un rendez-vous** (bloc `Dialog`) : client, véhicule, travaux, total, note interne, « Véhicule arrivé », « Travaux terminés », « Annuler » ;
+- **rendez-vous** : liste triable (bloc `DataTable`), à venir, passés, annulés ;
+- **devis** : chiffrer (montant et message) ou refuser ;
+- **prestations** : prix, durée et « Sur le site » (bloc `Toggle`), appliqués tout de suite au site public ;
+- **fermetures** : un jour touché dans le calendrier est fermé, le site n'y propose plus de créneau.
+
+Tout vit en mémoire (`src/etat/Demo.tsx`, `useReducer`) et le site passe d'une page à l'autre sans recharger (`naviguer`). Un rendez-vous pris sur le site apparaît donc dans l'espace pro, et un tarif changé dans l'espace pro change sur le site. Un rechargement de la page remet tout à zéro, et le site le dit (bandeau doré). Les rendez-vous et devis de départ sont fictifs, générés à partir de la date du jour (`src/data/demo.ts`).
+
 ## Créneaux
 
 `src/data/creneaux.ts`, sans serveur, pour la démonstration :
 - **horaires** : du lundi au vendredi 8 h – 12 h et 13 h 30 – 18 h, le samedi 8 h 30 – 12 h ;
 - **créneaux** : toutes les 30 minutes, réservables du lendemain à 60 jours ;
-- **créneaux pris** : une partie est tirée de façon stable à partir de la date, donc le même jour montre toujours les mêmes créneaux pris.
+- **créneaux pris** : un créneau est pris quand les deux ponts de l'atelier sont occupés par des rendez-vous (`CAPACITE_ATELIER`), ou quand le jour est fermé.
 
 ## Photos
 

@@ -7,7 +7,7 @@ RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # Pages légales : même application, servie par index.html.
-RewriteRule ^(mentions-legales|confidentialite)/?$ index.html [L]
+RewriteRule ^(mentions-legales|confidentialite|pro)/?$ index.html [L]
 
 <IfModule mod_headers.c>
   Header always set X-Robots-Tag "noindex, nofollow"

@@ -1,6 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { Field } from '@bsandoz/ui';
 import { devis } from '../data/garage';
+import { useDemo } from '../etat/Demo';
 import styles from './Devis.module.css';
 
 interface Demande { vehicule: string; besoin: string; nom: string; telephone: string; email: string; photos: number; consentement: boolean }
@@ -20,6 +21,7 @@ export function verifierDevis(d: Demande) {
 
 /** Demande de devis courte (véhicule, besoin, photos, coordonnées). Démonstration : rien n'est envoyé. */
 export function Devis() {
+  const { agir, aujourdhui } = useDemo();
   const [d, setD] = useState<Demande>(VIDE);
   const [erreurs, setErreurs] = useState<ReturnType<typeof verifierDevis>>({});
   const [envoye, setEnvoye] = useState(false);
@@ -35,6 +37,8 @@ export function Devis() {
       requestAnimationFrame(() => formulaire.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
       return;
     }
+    const jour = `${aujourdhui.getFullYear()}-${String(aujourdhui.getMonth() + 1).padStart(2, '0')}-${String(aujourdhui.getDate()).padStart(2, '0')}`;
+    agir({ type: 'ajouterDevis', devis: { id: `site-${Date.now()}`, date: jour, vehicule: d.vehicule.trim(), besoin: d.besoin.trim(), nom: d.nom.trim(), telephone: d.telephone.trim(), email: d.email.trim(), photos: d.photos, statut: 'nouveau', source: 'site' } });
     setEnvoye(true);
     requestAnimationFrame(() => merci.current?.focus());
   };

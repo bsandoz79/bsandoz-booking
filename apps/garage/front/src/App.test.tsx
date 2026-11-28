@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from './App';
@@ -6,33 +6,40 @@ import { Devis, verifierDevis } from './components/Devis';
 import { Reservation, verifierContact } from './components/Reservation';
 import { creneauxDuJour, dureeLisible, joursDisponibles } from './data/creneaux';
 import { credits } from './data/credits';
+import { CAPACITE_ATELIER, etatDeDepart, type RendezVous } from './data/demo';
 import { mentionsLegales } from './data/legal';
+import { DemoProvider, reducteur } from './etat/Demo';
 import { PageLegale } from './pages/PageLegale';
+import { Site } from './Site';
 
-/** Mardi 1er décembre 2026 : premier jour réservable le lendemain. */
-const AUJOURDHUI = new Date(2026, 11, 1);
+/** Mardi 1er décembre 2026, 9 h : premier jour réservable le lendemain. */
+const AUJOURDHUI = new Date(2026, 11, 1, 9, 0);
+
+const avecDemo = (ui: ReactNode, chemin = '/') => render(<DemoProvider aujourdhui={AUJOURDHUI} cheminInitial={chemin}>{ui}</DemoProvider>);
 
 function ReservationTest({ depart = [] as string[] }) {
   const [choix, setChoix] = useState<string[]>(depart);
-  return <Reservation choix={choix} setChoix={setChoix} aujourdhui={AUJOURDHUI} />;
+  return <Reservation choix={choix} setChoix={setChoix} />;
 }
+
+beforeAll(() => { Element.prototype.scrollIntoView = () => {}; });
 
 describe('Site fictif de garage', () => {
   it('dit clairement que le site est fictif et que Baptiste Sandoz n’est pas garagiste', () => {
-    render(<App />);
+    avecDemo(<App />);
     expect(screen.getByRole('note')).toHaveTextContent('Baptiste Sandoz n’est pas garagiste');
     expect(screen.getByRole('contentinfo')).toHaveTextContent('Site fictif réalisé par Baptiste Sandoz');
   });
 
   it('accueil : le titre au premier plan, les boutons vers le rendez-vous et le devis', () => {
-    render(<App />);
+    avecDemo(<App />);
     expect(screen.getByRole('heading', { level: 1, name: 'L’exigence, jusque dans l’entretien.' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Réserver un créneau' })).toHaveAttribute('href', '#reserver');
     expect(screen.getByRole('link', { name: 'Demander un devis' })).toHaveAttribute('href', '#devis');
   });
 
   it('prestations : par catégorie, avec la note sur le contrôle technique fait par un centre agréé', async () => {
-    render(<App />);
+    avecDemo(<App />);
     const section = screen.getByRole('region', { name: 'Tout l’entretien, une seule adresse' });
     expect(within(section).getByRole('heading', { name: 'Vidange et filtres' })).toBeInTheDocument();
     await userEvent.click(within(section).getByRole('button', { name: 'Contrôle technique' }));
@@ -42,8 +49,7 @@ describe('Site fictif de garage', () => {
   });
 
   it('« Réserver » sur une prestation la coche dans le module de rendez-vous', async () => {
-    Element.prototype.scrollIntoView = () => {};
-    render(<App />);
+    avecDemo(<App />);
     await userEvent.click(screen.getByRole('button', { name: 'Réserver : Vidange et filtres' }));
     const module = screen.getByRole('region', { name: 'Réservez en ligne' });
     expect(within(module).getByRole('button', { name: /Vidange et filtres/ })).toHaveAttribute('aria-pressed', 'true');
@@ -57,9 +63,20 @@ describe('Créneaux', () => {
     const samedi = creneauxDuJour('2026-12-05', 60);
     expect(samedi.length).toBeGreaterThan(0);
     expect(samedi.every((s) => s.start.slice(11) < '12:00')).toBe(true);
-    const longs = creneauxDuJour('2026-12-02', 120);
-    expect(longs.map((s) => s.start.slice(11))).not.toContain('11:00');
-    expect(longs.map((s) => s.start.slice(11))).toContain('10:00');
+    const longs = creneauxDuJour('2026-12-02', 120).map((s) => s.start.slice(11));
+    expect(longs).not.toContain('11:00');
+    expect(longs).toContain('10:00');
+  });
+
+  it('un créneau est pris quand les deux ponts sont occupés, et un jour fermé n’en a plus', () => {
+    const rdv = (id: string, start: string) => ({ ...etatDeDepart(AUJOURDHUI).rendezVous[0], id, start, dureeMin: 60, statut: 'prevu' }) as RendezVous;
+    const occupes = Array.from({ length: CAPACITE_ATELIER }, (_, i) => rdv(`r${i}`, '2026-12-02T10:00'));
+    const libre = (h: string, rdvs: RendezVous[]) => creneauxDuJour('2026-12-02', 60, rdvs).find((s) => s.start.endsWith(h))!.available;
+    expect(libre('10:00', occupes.slice(0, 1))).toBe(true);
+    expect(libre('10:00', occupes)).toBe(false);
+    expect(libre('09:30', occupes)).toBe(false);
+    expect(libre('11:00', occupes)).toBe(true);
+    expect(creneauxDuJour('2026-12-02', 60, [], ['2026-12-02'])).toEqual([]);
   });
 
   it('jours réservables : à partir du lendemain, pas au-delà de 60 jours', () => {
@@ -78,7 +95,7 @@ describe('Créneaux', () => {
 
 describe('Prise de rendez-vous (fictive)', () => {
   it('va au bout : prestation, véhicule, créneau, coordonnées, puis confirmation sans rien envoyer', async () => {
-    render(<ReservationTest />);
+    avecDemo(<ReservationTest />);
     await userEvent.click(screen.getByRole('button', { name: 'Continuer' }));
     expect(screen.getByText('Choisissez au moins une prestation.')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: /Diagnostic électronique/ }));
@@ -96,11 +113,12 @@ describe('Prise de rendez-vous (fictive)', () => {
     await userEvent.click(screen.getByRole('button', { name: /Véhicule de courtoisie/ }));
     await userEvent.click(screen.getByRole('button', { name: 'Continuer' }));
 
-    const jour = joursDisponibles('2026-12', AUJOURDHUI, 105)[0];
+    const etat = etatDeDepart(AUJOURDHUI);
+    const jour = joursDisponibles('2026-12', AUJOURDHUI, 105, etat.rendezVous)[0];
     const [a, m, j] = jour.split('-').map(Number);
     const libelleJour = new Date(a, m - 1, j).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     await userEvent.click(screen.getByRole('button', { name: new RegExp(libelleJour, 'i') }));
-    const libre = creneauxDuJour(jour, 105).find((s) => s.available)!;
+    const libre = creneauxDuJour(jour, 105, etat.rendezVous).find((s) => s.available)!;
     await userEvent.click(within(screen.getByRole('group', { name: 'Créneaux de 1 h 45' })).getByRole('button', { name: libre.label }));
     await userEvent.click(screen.getByRole('button', { name: 'Continuer' }));
 
@@ -116,10 +134,11 @@ describe('Prise de rendez-vous (fictive)', () => {
     expect(confirmation).toHaveTextContent('Votre rendez-vous est noté.');
     expect(confirmation).toHaveTextContent('Porsche 911');
     expect(confirmation).toHaveTextContent('rien n’a été envoyé');
+    expect(within(confirmation).getByRole('link', { name: 'ouvrir l’espace pro' })).toHaveAttribute('href', '/pro');
   });
 
   it('une étape terminée se rouvre avec « Modifier »', async () => {
-    render(<ReservationTest depart={['freins']} />);
+    avecDemo(<ReservationTest depart={['freins']} />);
     await userEvent.click(screen.getByRole('button', { name: 'Continuer' }));
     await userEvent.click(screen.getByRole('button', { name: 'Modifier : Prestations' }));
     expect(screen.getByRole('button', { name: /Freins/ })).toHaveAttribute('aria-pressed', 'true');
@@ -133,7 +152,7 @@ describe('Prise de rendez-vous (fictive)', () => {
 
 describe('Devis (fictif)', () => {
   it('signale les champs manquants, puis affiche le merci sans rien envoyer', async () => {
-    render(<Devis />);
+    avecDemo(<Devis />);
     await userEvent.click(screen.getByRole('button', { name: 'Demander mon devis' }));
     expect(screen.getByText('Indiquez la marque et le modèle.')).toBeInTheDocument();
     await userEvent.type(screen.getByRole('textbox', { name: /Véhicule/ }), 'Audi A4 2018');
@@ -153,9 +172,76 @@ describe('Devis (fictif)', () => {
   });
 });
 
+describe('Espace pro (démonstration en mémoire)', () => {
+  const entrer = async () => {
+    avecDemo(<Site />, '/pro');
+    await userEvent.click(screen.getByRole('button', { name: 'Se connecter' }));
+  };
+
+  it('connexion sans vrai mot de passe, avec l’avertissement que rien n’est enregistré', async () => {
+    await entrer();
+    expect(screen.getByRole('note')).toHaveTextContent('Un rechargement de la page remet tout à zéro');
+    expect(screen.getByRole('heading', { level: 1, name: 'Tableau de bord' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: /Aujourd’hui/ })).toBeInTheDocument();
+  });
+
+  it('change le statut d’un rendez-vous du jour depuis sa fiche', async () => {
+    await entrer();
+    const jour = screen.getByRole('region', { name: /Aujourd’hui/ });
+    const premiere = within(jour).getAllByRole('listitem')[0];
+    await userEvent.click(within(premiere).getAllByRole('button')[0]);
+    const fiche = screen.getByRole('dialog');
+    const avant = within(fiche).getAllByRole('button').map((b) => b.textContent);
+    const action = within(fiche).getAllByRole('button').find((b) => /arrivé|terminés|Remettre/.test(b.textContent ?? ''))!;
+    await userEvent.click(action);
+    expect(within(screen.getByRole('dialog')).getAllByRole('button').map((b) => b.textContent)).not.toEqual(avant);
+  });
+
+  it('un tarif changé dans l’espace pro change sur le site, et une prestation masquée disparaît', async () => {
+    await entrer();
+    await userEvent.click(screen.getByRole('button', { name: 'Prestations' }));
+    const prix = screen.getAllByRole('textbox', { name: /Prix de départ/ })[0];
+    await userEvent.clear(prix);
+    await userEvent.type(prix, '95');
+    await userEvent.tab();
+    await userEvent.click(screen.getAllByRole('switch', { name: 'Sur le site' })[1]);
+    await userEvent.click(screen.getByRole('link', { name: 'Voir le site' }));
+    const section = screen.getByRole('region', { name: 'Tout l’entretien, une seule adresse' });
+    expect(section).toHaveTextContent('dès 95,00 €');
+    expect(within(section).queryByRole('heading', { name: 'Révision constructeur' })).not.toBeInTheDocument();
+  });
+
+  it('chiffre une demande de devis', async () => {
+    await entrer();
+    await userEvent.click(screen.getByRole('button', { name: /^Devis/ }));
+    await userEvent.click(screen.getAllByRole('button', { name: 'Chiffrer' })[0]);
+    await userEvent.type(screen.getByRole('textbox', { name: /Montant/ }), '650');
+    await userEvent.click(screen.getByRole('button', { name: /Envoyer le devis/ }));
+    expect(screen.getAllByText('650,00 €').length).toBeGreaterThan(0);
+  });
+
+  it('un jour fermé dans l’espace pro apparaît dans la liste et se rouvre', async () => {
+    await entrer();
+    await userEvent.click(screen.getByRole('button', { name: 'Fermetures' }));
+    await userEvent.click(screen.getByRole('button', { name: /jeudi 3 décembre 2026/i }));
+    const liste = screen.getByRole('region', { name: 'Jours fermés' });
+    expect(liste).toHaveTextContent('jeudi 3 déc.');
+    await userEvent.click(within(liste).getByRole('button', { name: 'Rouvrir' }));
+    expect(liste).toHaveTextContent('Aucune fermeture prévue.');
+  });
+
+  it('les actions agissent sur l’état sans rien garder ailleurs', () => {
+    const depart = etatDeDepart(AUJOURDHUI);
+    const ferme = reducteur(depart, { type: 'basculerFermeture', date: '2026-12-03' });
+    expect(ferme.fermetures).toEqual(['2026-12-03']);
+    expect(reducteur(ferme, { type: 'basculerFermeture', date: '2026-12-03' }).fermetures).toEqual([]);
+    expect(etatDeDepart(AUJOURDHUI)).toEqual(depart);
+  });
+});
+
 describe('Mentions légales', () => {
   it('site fictif, hébergeur et crédits de chaque photo', () => {
-    render(<PageLegale page={mentionsLegales} avecCredits />);
+    avecDemo(<PageLegale page={mentionsLegales} avecCredits />);
     expect(screen.getByText(/o2switch, SAS/)).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: 'Voir la source' })).toHaveLength(credits.length);
   });

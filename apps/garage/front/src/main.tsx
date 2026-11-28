@@ -4,19 +4,14 @@ import '@fontsource-variable/bodoni-moda';
 import '@fontsource-variable/manrope';
 import '../../../../packages/ui/src/styles/tokens.css';
 import './index.css';
-import { App } from './App';
-import { confidentialite, mentionsLegales } from './data/legal';
-import { PageLegale } from './pages/PageLegale';
+import { DemoProvider } from './etat/Demo';
+import { Site } from './Site';
 
-/** Pages du site, toutes servies par index.html (voir public/.htaccess). */
-const chemin = window.location.pathname.replace(/\/$/, '');
-const page =
-  chemin === '/mentions-legales' ? <PageLegale page={mentionsLegales} avecCredits />
-  : chemin === '/confidentialite' ? <PageLegale page={confidentialite} />
-  : <App />;
-
+/** Toutes les pages sont servies par index.html (voir public/.htaccess) ; l'état de la démonstration vit en mémoire. */
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {page}
+    <DemoProvider>
+      <Site />
+    </DemoProvider>
   </StrictMode>,
 );

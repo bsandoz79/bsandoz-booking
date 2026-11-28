@@ -1,5 +1,6 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import { garage, menu, piedDePage } from '../data/garage';
+import { useDemo } from '../etat/Demo';
 import styles from './Cadre.module.css';
 
 /** Monogramme : un « S » dans un losange fin, dessiné en code. */
@@ -19,6 +20,14 @@ const lien = (ancre: string, surAccueil: boolean) => (surAccueil ? `#${ancre}` :
  * pied de page avec horaires. Sur téléphone, menu repliable et barre « Appeler / Rendez-vous » en bas de l'écran.
  */
 export function Cadre({ children, surAccueil = false }: { children: ReactNode; surAccueil?: boolean }) {
+  const { naviguer } = useDemo();
+  /** Lien interne vers une autre page : sans rechargement, pour garder l'état de la démonstration. */
+  const interne = (chemin: string) => (e: MouseEvent) => {
+    if (!chemin.startsWith('/')) return;
+    e.preventDefault();
+    setMenuOuvert(false);
+    naviguer(chemin);
+  };
   const [menuOuvert, setMenuOuvert] = useState(false);
   const [defile, setDefile] = useState(!surAccueil);
   useEffect(() => {
@@ -37,7 +46,7 @@ export function Cadre({ children, surAccueil = false }: { children: ReactNode; s
       </p>
       <header className={`${styles.entete} ${surAccueil ? styles.surPhoto : ''} ${defile || menuOuvert ? styles.opaque : ''}`}>
         <div className={styles.enteteInterieur}>
-          <a href="/" className={styles.marque}>
+          <a href="/" className={styles.marque} onClick={interne('/')}>
             <Monogramme />
             <span>
               <span className={styles.marqueNom}>{garage.nom}</span>
@@ -51,9 +60,11 @@ export function Cadre({ children, surAccueil = false }: { children: ReactNode; s
             <ul>
               {menu.map((m) => (
                 <li key={m.ancre}>
-                  <a href={lien(m.ancre, surAccueil)} onClick={() => setMenuOuvert(false)} className={m.ancre === 'reserver' ? styles.menuRdv : undefined}>{m.libelle}</a>
+                  <a href={lien(m.ancre, surAccueil)} onClick={surAccueil ? () => setMenuOuvert(false) : interne(lien(m.ancre, false))}
+                    className={m.ancre === 'reserver' ? styles.menuRdv : undefined}>{m.libelle}</a>
                 </li>
               ))}
+              <li><a href="/pro" onClick={interne('/pro')} className={styles.menuPro}>Espace pro</a></li>
             </ul>
           </nav>
         </div>
@@ -76,12 +87,12 @@ export function Cadre({ children, surAccueil = false }: { children: ReactNode; s
           </p>
         </div>
         <p className={styles.piedBas}>
-          <a href="/mentions-legales">Mentions légales et crédits photos</a> · <a href="/confidentialite">Confidentialité</a> · {piedDePage.realisation} : <a href={garage.createurLien}>bsandoz.fr</a>
+          <a href="/mentions-legales" onClick={interne('/mentions-legales')}>Mentions légales et crédits photos</a> · <a href="/confidentialite" onClick={interne('/confidentialite')}>Confidentialité</a> · <a href="/pro" onClick={interne('/pro')}>Espace pro (démonstration)</a> · {piedDePage.realisation} : <a href={garage.createurLien}>bsandoz.fr</a>
         </p>
       </footer>
       <div className={styles.barreMobile}>
         <a href={garage.telephoneLien}>Appeler</a>
-        <a href={lien('reserver', surAccueil)} className={styles.barreRdv}>Rendez-vous</a>
+        <a href={lien('reserver', surAccueil)} className={styles.barreRdv} onClick={surAccueil ? undefined : interne('/#reserver')}>Rendez-vous</a>
       </div>
     </>
   );
