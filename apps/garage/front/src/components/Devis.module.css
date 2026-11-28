@@ -1,0 +1,35 @@
+.formulaire { display: grid; gap: 0.4rem; padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem); background: #fff; border: 1px solid var(--g-trait); }
+.grille { display: grid; gap: 0 1rem; }
+@media (min-width: 40rem) { .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.photos { display: grid; gap: 0.35rem; margin: 0.5rem 0 0.75rem; }
+.photos label { font-weight: 600; }
+.photos label span, .photos p { font-weight: 400; font-size: 0.88rem; color: var(--g-gris); }
+.photos p { margin: 0; }
+.photos input { font: inherit; font-size: 0.9rem; max-width: 100%; }
+.case { display: flex; gap: 0.6rem; align-items: flex-start; margin-top: 0.5rem; cursor: pointer; }
+.case input { flex: none; width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; accent-color: var(--g-encre); }
+.erreur { margin: 0.25rem 0 0; color: var(--bs-color-danger); font-weight: 600; }
+.envoyer {
+  justify-self: start;
+  margin-top: 1rem;
+  min-height: 52px;
+  padding: 0 2rem;
+  border: 0;
+  border-radius: 2px;
+  background: var(--g-encre);
+  color: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.envoyer:hover { background: var(--g-or-fonce); }
+.envoyer:focus-visible, .secondaire:focus-visible { outline: 2px solid var(--g-or); outline-offset: 3px; }
+.avertissement { margin: 0.75rem 0 0; font-size: 0.8rem; color: var(--g-gris); }
+.merci { padding: 2rem; background: #fff; border: 1px solid var(--g-or); }
+.merci:focus { outline: none; }
+.merci h3 { margin: 0 0 0.5rem; font-family: var(--g-serif); font-size: 1.8rem; font-weight: 500; }
+.secondaire { min-height: 46px; padding: 0 1.4rem; border: 1px solid var(--g-encre); border-radius: 2px; background: transparent; font: inherit; cursor: pointer; }
