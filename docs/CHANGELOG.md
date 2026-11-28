@@ -1,6 +1,8 @@
 # Journal des modifications
 
 ## [Non publié]
+### Déplacé (site fictif de garage)
+- Le site fictif de garage (`apps/garage/front`) vit maintenant dans son propre dépôt, `bsandoz79/garage-demo`, avec une copie des blocs du kit qu'il utilise et son propre envoi FTPS. Il est retiré d'ici avec ses jobs de CI et de déploiement. La version déplacée est corrigée pour le téléphone : plus de débordement, onglets de l'espace pro sur deux lignes, planning en vue « Jour », fiche en une colonne.
 ### Ajouté (site fictif de garage)
 - **Espace pro** de démonstration (`/pro`), qui fonctionne en mémoire : rien n'est enregistré, un rechargement de la page remet tout à zéro, et le site le signale. Il contient :
   - un tableau de bord ;

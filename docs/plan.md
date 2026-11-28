@@ -100,5 +100,5 @@ Site vitrine d'une entreprise de couverture fictive (Baptiste Sandoz n'est pas c
 - [x] `feature/couvreur-demo` : `apps/couvreur/front` : haut de page animé (mousse, traitement, rinçage, toit propre), services, avant / après (bloc `Comparateur` dans `@bsandoz/ui`), maison neuve / ancienne, garanties, FAQ, formulaire de devis fictif ; CI et envoi automatique (secret `FTP_SERVER_DIR_COUVREUR_FRONT`)
 
 ## Démonstration : site fictif de garage
-Garage automobile haut de gamme fictif (Baptiste Sandoz n'est pas garagiste, dit partout sur le site), avec prise de rendez-vous en ligne et devis. Jamais indexé.
+Garage automobile haut de gamme fictif (Baptiste Sandoz n'est pas garagiste, dit partout sur le site), avec prise de rendez-vous en ligne et devis. Jamais indexé. Déplacé le 2026-11-28 dans le dépôt `bsandoz79/garage-demo`.
 - [x] `feature/garage-demo` : `apps/garage/front` : arrivée sur une photo plein écran, carte des prestations, rendez-vous en quatre étapes (blocs du kit, créneaux selon la durée), devis, atelier, infos ; CI et envoi automatique (secret `FTP_SERVER_DIR_GARAGE_FRONT`)
