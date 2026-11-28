@@ -1,28 +1,50 @@
 /* Formulaire de devis : trois blocs, cases à cocher en pastilles, gros bouton d'envoi. */
-.formulaire { display: grid; gap: 1.25rem; }
-.avertissement {
-  margin: 0;
-  padding: 0.75rem 1rem;
-  border-left: 4px solid var(--cv-tuile);
-  background: var(--cv-sable);
-  font-size: 0.92rem;
+.formulaire {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 20px 50px rgb(31 42 51 / 0.1);
 }
+.progression { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.progression li {
+  padding-top: 0.7rem;
+  border-top: 4px solid var(--cv-trait);
+  color: var(--cv-texte-doux);
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: border-color 0.4s ease, color 0.4s ease;
+}
+.progression span { display: none; }
+.progression .faite { border-color: var(--cv-tuile); }
+.progression .enCours { border-color: var(--cv-tuile-fonce); color: var(--cv-texte); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.avertissement { margin: 0; font-size: 0.85rem; color: var(--cv-texte-doux); }
 .bloc {
   display: grid;
   gap: 1.2rem;
   margin: 0;
-  padding: 1.5rem;
-  border: 1px solid var(--cv-trait);
-  border-radius: 14px;
-  background: #fff;
+  padding: 0;
+  border: 0;
   min-width: 0;
+  animation: etape 0.45s ease;
+}
+@keyframes etape {
+  from { opacity: 0; transform: translateX(1.25rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bloc { animation: none; }
 }
 .bloc legend {
-  padding: 0 0.4rem;
-  font-weight: 800;
-  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+  padding: 0;
+  font-weight: 900;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
   color: var(--cv-ardoise);
 }
+.bloc legend:focus { outline: none; }
 .question { margin: 0 0 0.6rem; font-weight: 600; }
 .requis { font-weight: 400; font-size: 0.85em; color: var(--cv-texte-doux); }
 .cases { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -62,7 +84,6 @@
 .aide { margin: 0; font-size: 0.875rem; color: var(--cv-texte-doux); }
 .erreur { margin: 0.5rem 0 0; color: var(--bs-color-danger); font-weight: 600; font-size: 0.92rem; }
 .envoyer {
-  justify-self: start;
   min-height: 56px;
   padding: 0 2rem;
   border: 0;

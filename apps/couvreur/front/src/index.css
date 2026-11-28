@@ -36,6 +36,14 @@ body {
   background: var(--cv-fond);
 }
 img { max-width: 100%; }
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 a { color: inherit; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--cv-tuile); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {

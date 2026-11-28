@@ -2,7 +2,8 @@
 export const devis = {
   surtitre: 'Devis gratuit',
   titre: 'Demandez votre devis',
-  intro: 'Décrivez votre projet en quelques clics : nous vous rappelons pour fixer une visite gratuite. Réponse sous 48 heures ouvrées.',
+  intro: 'Trois étapes, une minute. On vous rappelle pour une visite gratuite.',
+  etapes: ['Votre projet', 'Votre toit', 'Vos coordonnées'],
   avertissement: 'Formulaire de démonstration : aucune donnée n’est envoyée ni enregistrée.',
   travaux: [
     { value: 'demoussage', label: 'Démoussage / nettoyage' },

@@ -1,0 +1,31 @@
+.liste {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin-bottom: 1.75rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: var(--cv-sable);
+}
+.clair .liste { background: rgb(255 255 255 / 0.1); }
+.onglet {
+  min-height: 44px;
+  padding: 0 1.3rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cv-texte);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.clair .onglet { color: #e8ecef; }
+.onglet[aria-selected='true'] { background: var(--cv-tuile-fonce); color: #fff; }
+.onglet:focus-visible { outline: 3px solid var(--cv-tuile); outline-offset: 2px; }
+.panneau { animation: entree 0.5s ease; }
+@keyframes entree {
+  from { opacity: 0; transform: translateY(0.75rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panneau { animation: none; }
+}
