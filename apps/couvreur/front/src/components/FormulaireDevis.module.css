@@ -1,0 +1,102 @@
+/* Formulaire de devis : trois blocs, cases à cocher en pastilles, gros bouton d'envoi. */
+.formulaire { display: grid; gap: 1.25rem; }
+.avertissement {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--cv-tuile);
+  background: var(--cv-sable);
+  font-size: 0.92rem;
+}
+.bloc {
+  display: grid;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 1.5rem;
+  border: 1px solid var(--cv-trait);
+  border-radius: 14px;
+  background: #fff;
+  min-width: 0;
+}
+.bloc legend {
+  padding: 0 0.4rem;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--cv-ardoise);
+}
+.question { margin: 0 0 0.6rem; font-weight: 600; }
+.requis { font-weight: 400; font-size: 0.85em; color: var(--cv-texte-doux); }
+.cases { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.case {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1.5px solid var(--cv-trait-fort);
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.case:has(input:checked) { border-color: var(--cv-tuile-fonce); background: var(--cv-tuile-pale); font-weight: 600; }
+.case:has(input:focus-visible) { outline: 3px solid var(--cv-tuile); outline-offset: 2px; }
+.case input { accent-color: var(--cv-tuile-fonce); width: 1.1rem; height: 1.1rem; margin: 0; }
+.urgent,
+.consentement {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  cursor: pointer;
+}
+.urgent input,
+.consentement input { flex: none; width: 1.2rem; height: 1.2rem; margin-top: 0.2rem; accent-color: var(--cv-tuile-fonce); }
+.urgent { font-weight: 600; color: var(--cv-tuile-fonce); }
+.deuxColonnes { display: grid; gap: 1rem; }
+@media (min-width: 44rem) {
+  .deuxColonnes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.photos { display: grid; gap: 0.4rem; align-content: start; }
+.photos label { font-weight: 600; }
+.photos input { font: inherit; font-size: 0.92rem; max-width: 100%; }
+.aide { margin: 0; font-size: 0.875rem; color: var(--cv-texte-doux); }
+.erreur { margin: 0.5rem 0 0; color: var(--bs-color-danger); font-weight: 600; font-size: 0.92rem; }
+.envoyer {
+  justify-self: start;
+  min-height: 56px;
+  padding: 0 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cv-tuile-fonce);
+  color: #fff;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.envoyer:hover { background: var(--cv-ardoise); }
+.envoyer:focus-visible { outline: 3px solid var(--cv-tuile); outline-offset: 3px; }
+
+.merci {
+  padding: 2rem;
+  border: 2px solid var(--cv-tuile);
+  border-radius: 14px;
+  background: #fff;
+}
+.merci:focus { outline: none; }
+.merci h3 { margin: 0 0 0.5rem; font-size: 1.4rem; color: var(--cv-ardoise); }
+.recap { display: grid; gap: 0.4rem; margin: 1.2rem 0 1.5rem; }
+.recap div { display: grid; grid-template-columns: 8rem 1fr; gap: 0.5rem; }
+.recap dt { font-weight: 700; }
+.recap dd { margin: 0; }
+.boutonSecondaire {
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border: 2px solid var(--cv-ardoise);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cv-ardoise);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}

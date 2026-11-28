@@ -1,6 +1,13 @@
 # Journal des modifications
 
 ## [Non publié]
+### Ajouté (site fictif de couvreur)
+- `apps/couvreur/front` : site d'une entreprise de couverture fictive, « Sandoz Couverture » (Abbeville, baie de Somme). Haut de page animé comme Perfect Clean : toit couvert de mousse, mousse de traitement, rinçage au jet d'eau, toit propre, puis le titre (« Revoir le nettoyage », état final direct si « moins d'animations »).
+- Engagements, six services, avant / après à curseur (maison ancienne en tuiles, toit d'ardoises), maison neuve / maison ancienne, déroulé d'un chantier, garanties (décennale, biennale, parfait achèvement), TVA réduite et aides, zone d'intervention, avis `[à compléter]`, questions fréquentes, barre « Appeler / Devis gratuit » sur téléphone.
+- Formulaire de devis fictif : travaux, urgence, bâtiment, couverture, surface, photos, coordonnées, rappel, consentement ; erreurs par champ, récapitulatif qui dit que rien n'est envoyé.
+- Photos Wikimedia Commons créditées dans les mentions légales ; images « avant » fabriquées en code (mousse ajoutée sur le toit seulement) et signalées comme retouchées ; 9 tests. CI (job `couvreur-front`) et envoi automatique dès que le secret `FTP_SERVER_DIR_COUVREUR_FRONT` existe.
+### Ajouté (kit `@bsandoz/ui`)
+- Bloc `Comparateur` : avant / après de deux images au même cadrage, séparateur à faire glisser (souris, doigt, clavier : vrai curseur `input type="range"`), libellés par les props ; 2 tests.
 ### Modifié (site fictif d'avocat)
 - Cabinet de droit pénal clairement identifié : « avocat pénaliste », barreau d'Abbeville (fictif), droit pénal et droit routier ; vocabulaire juridique (garde à vue, comparution immédiate, CRPC, partie civile, CIVI, juge de l'application des peines…).
 - Nouvelles sections : encadré garde à vue, serment de l'avocat et « activité dominante » (le titre de spécialiste exige un certificat du CNB), quatre domaines (défense pénale, victimes, droit routier, exécution des peines), étapes d'une procédure pénale, juridictions de la Somme, honoraires (convention obligatoire, aide juridictionnelle, protection juridique) ; menu à six entrées.

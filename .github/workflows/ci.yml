@@ -146,3 +146,23 @@ jobs:
       - run: npm run lint
       - run: npm run test
       - run: npm run build
+
+  couvreur-front:
+    name: Site fictif de couvreur – front
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: apps/couvreur/front } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            packages/ui/package-lock.json
+            apps/couvreur/front/package-lock.json
+      - run: npm install
+        working-directory: packages/ui
+      - run: npm install
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run build
