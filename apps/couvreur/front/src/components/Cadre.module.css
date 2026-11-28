@@ -1,0 +1,157 @@
+/* Cadre : bandeau fictif, en-tête collant, pied de page ardoise, barre d'action sur téléphone. */
+.evitement {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--cv-ardoise);
+  color: #fff;
+}
+.evitement:focus { top: 1rem; }
+
+.bandeau {
+  margin: 0;
+  padding: 0.55rem 1.25rem;
+  background: var(--cv-sable);
+  color: var(--cv-texte);
+  font-size: 0.82rem;
+  text-align: center;
+}
+.bandeau a { color: var(--cv-tuile-fonce); font-weight: 600; }
+
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgb(255 255 255 / 0.96);
+  border-bottom: 1px solid var(--cv-trait);
+  backdrop-filter: blur(6px);
+}
+.enteteInterieur {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: var(--cv-largeur);
+  margin: 0 auto;
+  padding: 0.6rem 1.25rem;
+}
+.marque {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-right: auto;
+  color: var(--cv-ardoise);
+  text-decoration: none;
+}
+.logo { width: 2.6rem; height: auto; color: var(--cv-tuile); flex: none; }
+.marqueNom { display: block; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.01em; }
+.marqueMetier { display: block; font-size: 0.78rem; color: var(--cv-texte-doux); }
+
+.boutonMenu {
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--cv-ardoise);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cv-ardoise);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.menu { display: none; }
+.menuOuvert {
+  display: block;
+  position: absolute;
+  inset: 100% 0 auto 0;
+  background: #fff;
+  border-bottom: 1px solid var(--cv-trait);
+  box-shadow: 0 12px 24px rgb(0 0 0 / 0.08);
+}
+.menu ul { margin: 0; padding: 0.5rem 1.25rem 1rem; list-style: none; }
+.menu a {
+  display: block;
+  padding: 0.75rem 0;
+  color: var(--cv-ardoise);
+  font-weight: 600;
+  text-decoration: none;
+}
+.telephone { display: none; }
+.fictif { font-size: 0.8em; font-weight: 400; color: var(--cv-texte-doux); }
+
+@media (min-width: 64rem) {
+  .boutonMenu { display: none; }
+  .menu { display: block; }
+  .menu ul { display: flex; gap: 0.25rem; padding: 0; }
+  .menu a { padding: 0.5rem 0.7rem; border-radius: 999px; font-size: 0.95rem; }
+  .menu a:hover { background: var(--cv-sable); }
+  .menu a.menuDevis { background: var(--cv-tuile-fonce); color: #fff; }
+  .menu a.menuDevis:hover { background: var(--cv-ardoise); }
+  .telephone {
+    display: block;
+    color: var(--cv-ardoise);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+}
+
+.pied {
+  padding: 3.5rem 1.25rem 6rem;
+  background: var(--cv-ardoise);
+  color: #e8ecef;
+}
+.pied a { color: #fff; }
+.piedInterieur {
+  display: grid;
+  gap: 2rem;
+  max-width: var(--cv-largeur);
+  margin: 0 auto;
+}
+@media (min-width: 56rem) {
+  .piedInterieur { grid-template-columns: 1.2fr 1fr 1.2fr; }
+  .pied { padding-bottom: 2rem; }
+}
+.piedMarque { display: flex; gap: 0.8rem; align-items: flex-start; }
+.piedMarque p { margin: 0; }
+.piedMarque .logo { color: var(--cv-tuile-clair); }
+.piedMenu { display: grid; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.piedMenu a { text-decoration: none; }
+.piedMenu a:hover { text-decoration: underline; }
+.piedCoordonnees { margin: 0; line-height: 1.8; }
+.piedBas {
+  max-width: var(--cv-largeur);
+  margin: 2.5rem auto 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+  font-size: 0.85rem;
+  color: #c5ccd2;
+}
+
+/* Téléphone : appeler ou demander un devis, toujours à portée de pouce. */
+.barreMobile {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1px solid var(--cv-trait);
+  box-shadow: 0 -6px 18px rgb(0 0 0 / 0.08);
+}
+.barreMobile a {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  border: 2px solid var(--cv-ardoise);
+  border-radius: 999px;
+  color: var(--cv-ardoise);
+  font-weight: 700;
+  text-decoration: none;
+}
+.barreMobile a.barreDevis { background: var(--cv-tuile-fonce); border-color: var(--cv-tuile-fonce); color: #fff; }
+@media (min-width: 56rem) {
+  .barreMobile { display: none; }
+}

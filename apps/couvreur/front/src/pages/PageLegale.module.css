@@ -1,0 +1,12 @@
+.page {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4.5rem;
+}
+.page h1 { margin: 0 0 0.5rem; font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem); font-weight: 800; }
+.intro { color: var(--cv-tuile-fonce); font-weight: 600; }
+.page h2 { margin: 2.25rem 0 0.5rem; font-size: 1.25rem; font-weight: 800; }
+.page p,
+.page li { color: var(--cv-texte-doux); }
+.page a { color: var(--cv-tuile-fonce); overflow-wrap: anywhere; }
+.credits { display: grid; gap: 0.9rem; padding-left: 1.2rem; }

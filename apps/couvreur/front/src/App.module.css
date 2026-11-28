@@ -1,0 +1,210 @@
+/* Accueil : sections aérées, titres forts, ardoise et terre cuite. */
+.section { padding: 4.5rem 1.25rem; }
+.clair { background: #fff; }
+.sombre { background: var(--cv-ardoise); color: #fff; }
+.interieur { max-width: var(--cv-largeur); margin: 0 auto; }
+.etroit { max-width: 48rem; }
+.surtitre {
+  margin: 0 0 0.5rem;
+  color: var(--cv-tuile-fonce);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.surtitreClair { color: var(--cv-tuile-clair); }
+.titre {
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.9rem, 1.3rem + 2.2vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.titrePetit { margin: 0 0 1rem; font-size: 1.6rem; font-weight: 800; }
+.intro { margin: -0.75rem 0 2rem; color: #d7dde2; }
+.note { margin: 1.5rem 0 0; font-size: 0.88rem; font-style: italic; color: var(--cv-texte-doux); }
+.noteClaire { margin: 2rem 0 0; font-size: 0.88rem; font-style: italic; color: #c5ccd2; }
+.fictif { font-size: 0.85rem; color: var(--cv-texte-doux); }
+.puces {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.puces li { position: relative; padding-left: 1.2rem; }
+.puces li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--cv-tuile);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+/* Engagements : bande sous le haut de page */
+.engagements { background: var(--cv-sable); padding: 2rem 1.25rem; }
+.engagements ul {
+  display: grid;
+  gap: 1.25rem;
+  max-width: var(--cv-largeur);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 48rem) { .engagements ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 72rem) { .engagements ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.engagements li { padding-left: 1rem; border-left: 3px solid var(--cv-tuile); }
+.engagements h2 { margin: 0 0 0.3rem; font-size: 1.05rem; font-weight: 800; }
+.engagements p { margin: 0; font-size: 0.95rem; color: var(--cv-texte-doux); }
+
+/* Services : six cartes */
+.services {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 44rem) { .services { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 68rem) { .services { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.services > li {
+  padding: 1.75rem;
+  border: 1px solid var(--cv-trait);
+  border-radius: 14px;
+  background: #fff;
+}
+.services h3 { margin: 0.6rem 0 0.4rem; font-size: 1.25rem; font-weight: 800; }
+.services > li > p { margin: 0 0 1rem; color: var(--cv-texte-doux); }
+.numero { font-size: 0.85rem; font-weight: 800; color: var(--cv-tuile-fonce); letter-spacing: 0.08em; }
+
+/* Avant / après */
+.realisations { display: grid; gap: 2.5rem; }
+@media (min-width: 60rem) { .realisations { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.realisation h3 { margin: 0.2rem 0 0.4rem; font-size: 1.3rem; font-weight: 800; }
+.realisation > p:not(.lieu) { margin: 0 0 0.8rem; color: #d7dde2; }
+.lieu {
+  margin: 1rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cv-tuile-clair);
+}
+.sombre .puces li::before { background: var(--cv-tuile-clair); }
+
+/* Maison neuve / ancienne */
+.neufAncien { display: grid; gap: 2.5rem; }
+@media (min-width: 60rem) { .neufAncien { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.colonne h3 { margin: 1.25rem 0 0.4rem; font-size: 1.5rem; font-weight: 800; }
+.colonne > p { color: var(--cv-texte-doux); }
+.etapes {
+  counter-reset: etape;
+  display: grid;
+  gap: 0.7rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.etapes li {
+  counter-increment: etape;
+  position: relative;
+  padding-left: 2.6rem;
+  color: var(--cv-texte-doux);
+}
+.etapes li::before {
+  content: counter(etape);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--cv-ardoise);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.etapes strong { display: block; color: var(--cv-texte); }
+
+/* Déroulé du chantier */
+.deroule {
+  counter-reset: deroule;
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 64rem) { .deroule { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.deroule li {
+  counter-increment: deroule;
+  padding: 1.4rem 1.2rem;
+  border-top: 4px solid var(--cv-tuile);
+  border-radius: 0 0 12px 12px;
+  background: var(--cv-sable);
+}
+.deroule li::before { content: counter(deroule, decimal-leading-zero); font-weight: 800; color: var(--cv-tuile-fonce); }
+.deroule h3 { margin: 0.3rem 0; font-size: 1.1rem; font-weight: 800; }
+.deroule p { margin: 0; font-size: 0.95rem; color: var(--cv-texte-doux); }
+
+/* Garanties */
+.garanties { display: grid; gap: 1rem; margin: 0; }
+@media (min-width: 44rem) { .garanties { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 68rem) { .garanties { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.garanties > div { padding: 1.4rem; border: 1px solid var(--cv-trait); border-radius: 12px; background: #fff; }
+.garanties dt { margin-bottom: 0.4rem; font-weight: 800; font-size: 1.08rem; }
+.garanties dd { margin: 0; color: var(--cv-texte-doux); font-size: 0.97rem; }
+
+/* Zone et avis */
+.zoneAvis { display: grid; gap: 2.5rem; }
+@media (min-width: 60rem) { .zoneAvis { grid-template-columns: 1.4fr 1fr; align-items: start; } }
+.zoneAvis p { color: var(--cv-texte-doux); }
+.communes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.communes li {
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: var(--cv-sable);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.avis { padding: 1.75rem; border: 2px dashed var(--cv-trait-fort); border-radius: 14px; }
+
+/* Questions fréquentes */
+.faq { display: grid; gap: 0.75rem; }
+.faq details { border: 1px solid var(--cv-trait); border-radius: 12px; background: #fff; }
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; font-size: 1.4rem; line-height: 1; color: var(--cv-tuile-fonce); }
+.faq details[open] summary::after { content: '−'; }
+.faq summary:focus-visible { outline: 3px solid var(--cv-tuile); outline-offset: 2px; border-radius: 12px; }
+.faq details p { margin: 0; padding: 0 1.25rem 1.2rem; color: var(--cv-texte-doux); }
+
+/* Devis */
+.devis { display: grid; gap: 2.5rem; }
+@media (min-width: 64rem) { .devis { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); align-items: start; } }
+.devis > div:first-child > p { color: var(--cv-texte-doux); }
+.contactDirect { margin-top: 1.5rem; padding: 1.25rem; border-radius: 12px; background: var(--cv-sable); }
+.contactDirect p { margin: 0 0 0.3rem; color: var(--cv-texte); font-weight: 600; }
+.contactDirect a { font-size: 1.4rem; font-weight: 800; color: var(--cv-ardoise); }
+.contactDirect .horaires { margin: 0.5rem 0 0; font-weight: 400; font-size: 0.92rem; color: var(--cv-texte-doux); }
